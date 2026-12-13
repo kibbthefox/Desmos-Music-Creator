@@ -12,11 +12,12 @@ position = Vector2(576, 354)
 texture = ExtResource("1_ulcgi")
 
 [node name="oct" type="RichTextLabel" parent="."]
-offset_left = 10.0
-offset_top = 603.0
-offset_right = 60.0
-offset_bottom = 644.0
+offset_left = 14.0
+offset_top = 599.0
+offset_right = 64.0
+offset_bottom = 648.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 28
 text = "C4"
 vertical_alignment = 1
 
@@ -32,90 +33,107 @@ script = ExtResource("3_3253y")
 
 [node name="Buttons" type="Node2D" parent="."]
 
+[node name="Inst" type="RichTextLabel" parent="Buttons"]
+offset_top = 5.0
+offset_right = 62.0
+offset_bottom = 55.0
+text = "Inst: 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="1" type="Button" parent="Buttons"]
-offset_left = 8.0
-offset_top = 2.0
-offset_right = 158.0
-offset_bottom = 57.0
+offset_left = 62.0
+offset_top = 5.0
+offset_right = 212.0
+offset_bottom = 55.0
 text = "Instrument 1"
 metadata/_edit_use_anchors_ = true
 
 [node name="2" type="Button" parent="Buttons"]
-offset_left = 166.0
-offset_top = 2.0
-offset_right = 316.0
-offset_bottom = 57.0
+offset_left = 220.0
+offset_top = 5.0
+offset_right = 370.0
+offset_bottom = 55.0
 text = "Instrument 2"
 metadata/_edit_use_anchors_ = true
 
 [node name="3" type="Button" parent="Buttons"]
-offset_left = 324.0
-offset_top = 2.0
-offset_right = 474.0
-offset_bottom = 57.0
+offset_left = 378.0
+offset_top = 5.0
+offset_right = 528.0
+offset_bottom = 55.0
 text = "Instrument 3"
 metadata/_edit_use_anchors_ = true
 
 [node name="4" type="Button" parent="Buttons"]
-offset_left = 482.0
-offset_top = 2.0
-offset_right = 632.0
-offset_bottom = 57.0
+offset_left = 536.0
+offset_top = 5.0
+offset_right = 686.0
+offset_bottom = 55.0
 text = "Instrument 4"
 metadata/_edit_use_anchors_ = true
 
 [node name="5" type="Button" parent="Buttons"]
-offset_left = 994.0
-offset_top = 2.0
+offset_left = 1044.0
+offset_top = 5.0
 offset_right = 1144.0
-offset_bottom = 57.0
+offset_bottom = 55.0
 text = "Export"
 metadata/_edit_use_anchors_ = true
 
 [node name="Oct" type="RichTextLabel" parent="Buttons"]
-offset_left = 635.0
-offset_top = 2.0
-offset_right = 687.0
-offset_bottom = 57.0
-text = "Oct:"
+offset_left = 689.0
+offset_top = 5.0
+offset_right = 749.0
+offset_bottom = 55.0
+text = "Oct: 9"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="6" type="Button" parent="Buttons"]
-offset_left = 690.0
-offset_top = 2.0
-offset_right = 735.0
-offset_bottom = 57.0
+offset_left = 752.0
+offset_top = 5.0
+offset_right = 797.0
+offset_bottom = 55.0
 text = "-"
 metadata/_edit_use_anchors_ = true
 
 [node name="7" type="Button" parent="Buttons"]
-offset_left = 746.0
-offset_top = 2.0
-offset_right = 791.0
-offset_bottom = 57.0
+offset_left = 808.0
+offset_top = 5.0
+offset_right = 853.0
+offset_bottom = 55.0
 text = "+"
 metadata/_edit_use_anchors_ = true
 
 [node name="Bar" type="RichTextLabel" parent="Buttons"]
-offset_left = 791.0
-offset_top = 2.0
-offset_right = 884.0
-offset_bottom = 57.0
-text = "Bar: ##"
+offset_left = 853.0
+offset_top = 5.0
+offset_right = 938.0
+offset_bottom = 55.0
+text = "Bar: 999"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="8" type="Button" parent="Buttons"]
-offset_left = 884.0
-offset_top = 2.0
-offset_right = 929.0
-offset_bottom = 57.0
+offset_left = 938.0
+offset_top = 5.0
+offset_right = 983.0
+offset_bottom = 55.0
 text = "-"
 
 [node name="9" type="Button" parent="Buttons"]
-offset_left = 937.0
-offset_top = 2.0
-offset_right = 982.0
-offset_bottom = 57.0
+offset_left = 991.0
+offset_top = 5.0
+offset_right = 1036.0
+offset_bottom = 55.0
 text = "+"
+
+[connection signal="pressed" from="Buttons/1" to="." method="_on_inst_pressed" binds= [1]]
+[connection signal="pressed" from="Buttons/2" to="." method="_on_inst_pressed" binds= [2]]
+[connection signal="pressed" from="Buttons/3" to="." method="_on_inst_pressed" binds= [3]]
+[connection signal="pressed" from="Buttons/4" to="." method="_on_inst_pressed" binds= [4]]
+[connection signal="pressed" from="Buttons/6" to="." method="_on_octave_pressed" binds= [-1]]
+[connection signal="pressed" from="Buttons/7" to="." method="_on_octave_pressed" binds= [1]]
+[connection signal="pressed" from="Buttons/8" to="." method="_on_bar_pressed" binds= [-1]]
+[connection signal="pressed" from="Buttons/9" to="." method="_on_bar_pressed" binds= [1]]

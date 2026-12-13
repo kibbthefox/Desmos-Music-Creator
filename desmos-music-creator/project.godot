@@ -14,6 +14,10 @@ config/name="Desmos Music Creator"
 run/main_scene="uid://c0g61c6fdaent"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
+[autoload]
+
+G="*res://g.gd"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")

@@ -1,18 +1,40 @@
 extends Node2D
 
-var notes:Array = []
 var location:Array
-var bar = 1
-var voice = 1
 
-func _input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("lc") and get_global_mouse_position().x >= 64 and get_global_mouse_position().y >= 60:
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("lc") and get_global_mouse_position().x >= 64 and get_global_mouse_position().y >= 60:
 		location = [int(floor((get_global_mouse_position().x - 64)/68)),int(floor((get_global_mouse_position().y- 60)/49))]
-		if notes.has([voice,bar,location]):
-			notes.erase([voice,bar,location])
-			print(notes)
-			$Note.delete([voice,bar,location])
-		elif notes.has([voice,bar,location]) == false:
-			notes.append([voice,bar,location])
-			print(notes)
-			$Note.create([voice,bar,location])
+		if G.notes.has([G.voice,G.bar,G.oct,location]):
+			G.notes.erase([G.voice,G.bar,G.oct,location])
+			print(G.notes)
+			$Note.delete([G.voice,G.bar,G.oct,location])
+		elif G.notes.has([G.voice,G.bar,G.oct,location]) == false:
+			G.notes.append([G.voice,G.bar,G.oct,location])
+			print(G.notes)
+			$Note.create([G.voice,G.bar,G.oct,location])
+
+
+func _on_bar_pressed(change:int) -> void:
+	G.bar += change
+	if G.bar < 1:
+		G.bar = 1
+	if G.bar > 1000:
+		G.bar = 1000
+	$Buttons/Bar.text = "Bar: "+str(G.bar)
+
+
+func _on_octave_pressed(change: int) -> void:
+	G.oct += change
+	if G.oct < 0:
+		G.oct = 0
+	if G.oct > 9:
+		G.oct = 9
+	$oct.text = "C"+str(G.oct)
+	$Buttons/Oct.text = "Oct: "+str(G.oct)
+
+func _on_inst_pressed(voice: int) -> void:
+	G.voice = voice
+	$Buttons/Inst.text = "Inst: "+str(voice)

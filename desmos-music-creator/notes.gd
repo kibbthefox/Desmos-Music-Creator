@@ -1,16 +1,21 @@
 extends Sprite2D
 
 var id:Array
-var notes:Array = []
 
 func create(note):
-	notes.append(note)
 	var clone = self.duplicate()
 	clone.id = note
 	clone.add_to_group(str(note))
 	get_parent().add_child(clone)
-	clone.position = Vector2(note[2][0] * 68.0 + 98.0,note[2][1] * 48.0 + 84.5)
+	clone.position = Vector2(note[3][0] * 68.0 + 98.0,note[3][1] * 49.0 + 84.5)
 
 func delete(note):
-	notes.erase(note)
 	get_tree().call_group(str(note), "queue_free")
+
+
+func _process(_delta: float) -> void:
+	for i in G.notes.size():
+		if G.notes[i][1] == G.bar and G.notes[i][0] == G.voice and G.notes[i][2] == G.oct:
+			get_tree().set_group(str(G.notes[i]),"visible",true)
+		else:
+			get_tree().set_group(str(G.notes[i]),"visible",false)
