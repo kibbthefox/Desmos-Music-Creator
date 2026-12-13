@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c0g61c6fdaent"]
+
+[node name="scene" type="Node2D"]
+
+[node name="Buttons" type="Node2D" parent="."]
+
+[node name="1" type="Button" parent="Buttons"]
+offset_left = 10.0
+offset_right = 230.0
+offset_bottom = 55.0
+text = "Instrument 1"
+metadata/_edit_use_anchors_ = true
+
+[node name="2" type="Button" parent="Buttons"]
+offset_left = 238.0
+offset_right = 458.0
+offset_bottom = 55.0
+metadata/_edit_use_anchors_ = true
+
+[node name="3" type="Button" parent="Buttons"]
+offset_left = 466.0
+offset_right = 686.0
+offset_bottom = 55.0
+metadata/_edit_use_anchors_ = true
+
+[node name="4" type="Button" parent="Buttons"]
+offset_left = 694.0
+offset_right = 914.0
+offset_bottom = 55.0
+metadata/_edit_use_anchors_ = true
+
+[node name="5" type="Button" parent="Buttons"]
+offset_left = 922.0
+offset_right = 1142.0
+offset_bottom = 55.0
+metadata/_edit_use_anchors_ = true
