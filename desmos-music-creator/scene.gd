@@ -2,7 +2,6 @@ extends Node2D
 
 var location:Array
 var screen:bool = false
-var octbarmemory:Array = [4,4,4,4,1,1,1,1]
 var exporthelp = ""
 const pitch:Array = [1,1.0595,1.1225,1.1892,1.2599,1.3348,1.4142,1.4983,1.5874,1.6818,1.7818,1.8877,]
 var starthelp
@@ -13,19 +12,32 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("lc") and get_global_mouse_position().x >= 64 \
 	and get_global_mouse_position().y >= 60 and screen == true:
 		location = [int(floor((get_global_mouse_position().x - 64)/68)),int(floor((get_global_mouse_position().y- 60)/49))]
-		if G.notes.has([G.voice,G.bar,G.oct,location]):
-			G.notes.erase([G.voice,G.bar,G.oct,location])
-			$Note.delete([G.voice,G.bar,G.oct,location])
-		elif G.notes.has([G.voice,G.bar,G.oct,location]) == false:
-			#monohelp = G.notes.filter(func(items): return items[0] == G.voice \
-			#and items[1] == G.bar and items[3][0] == location[0])
-			#$Note.delete(monohelp)
-			#G.notes = G.notes.filter(func(items): return not items[0] == G.voice \
-			#and items[1] == G.bar and items[3][0] == location[0])
-			G.notes.append([G.voice,G.bar,G.oct,location])
-			$Note.create([G.voice,G.bar,G.oct,location])
-			#print(monohelp)
-			#print(G.notes)
+		if G.notes.has([0,G.bar,G.oct,location]):
+			remove([0,G.bar,G.oct,location])
+		elif G.notes.has([1,G.bar,G.oct,location]):
+			remove([1,G.bar,G.oct,location])
+		elif G.notes.has([2,G.bar,G.oct,location]):
+			remove([2,G.bar,G.oct,location])
+		elif G.notes.has([3,G.bar,G.oct,location]):
+			remove([3,G.bar,G.oct,location])
+		else:
+			monohelp = G.notes.filter(func(items): return items[1] == G.bar and items[3][0] == location[0]).size()
+			if monohelp > 3:
+				limit()
+			else:
+				add([monohelp,G.bar,G.oct,location])
+
+
+func limit():
+	pass
+
+func add(note):
+	G.notes.append(note)
+	$Note.create(note)
+	
+func remove(note):
+	G.notes.erase(note)
+	$Note.delete(note)
 
 
 func _on_bar_pressed(change:int) -> void:
@@ -45,18 +57,6 @@ func _on_octave_pressed(change: int) -> void:
 		G.oct = 9
 	$oct.text = "C"+str(G.oct)
 	$Buttons/Oct.text = "Oct: "+str(G.oct)
-
-
-func _on_inst_pressed(voice: int) -> void:
-	octbarmemory[G.voice - 1] = G.oct
-	octbarmemory[G.voice + 3] = G.bar
-	G.voice = voice
-	G.oct = octbarmemory[voice - 1]
-	G.bar = octbarmemory[voice + 3]
-	$Buttons/Inst.text = "Inst: "+str(voice)
-	$oct.text = "C"+str(G.oct)
-	$Buttons/Oct.text = "Oct: "+str(G.oct)
-	$Buttons/Bar.text = "Bar: "+str(G.bar)
 
 
 func _on_start_pressed() -> void:

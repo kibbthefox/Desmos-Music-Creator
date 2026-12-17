@@ -33,46 +33,6 @@ script = ExtResource("3_3253y")
 
 [node name="Buttons" type="Node2D" parent="."]
 
-[node name="Inst" type="RichTextLabel" parent="Buttons"]
-offset_top = 5.0
-offset_right = 62.0
-offset_bottom = 55.0
-text = "Inst: 1"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="1" type="Button" parent="Buttons"]
-offset_left = 62.0
-offset_top = 5.0
-offset_right = 212.0
-offset_bottom = 55.0
-text = "Voice 1"
-metadata/_edit_use_anchors_ = true
-
-[node name="2" type="Button" parent="Buttons"]
-offset_left = 220.0
-offset_top = 5.0
-offset_right = 370.0
-offset_bottom = 55.0
-text = "Voice 2"
-metadata/_edit_use_anchors_ = true
-
-[node name="3" type="Button" parent="Buttons"]
-offset_left = 378.0
-offset_top = 5.0
-offset_right = 528.0
-offset_bottom = 55.0
-text = "Voice 3"
-metadata/_edit_use_anchors_ = true
-
-[node name="4" type="Button" parent="Buttons"]
-offset_left = 536.0
-offset_top = 5.0
-offset_right = 686.0
-offset_bottom = 55.0
-text = "Voice 4"
-metadata/_edit_use_anchors_ = true
-
 [node name="5" type="Button" parent="Buttons"]
 offset_left = 1044.0
 offset_top = 5.0
@@ -130,6 +90,7 @@ offset_bottom = 55.0
 text = "+"
 
 [node name="fadebg" type="Sprite2D" parent="."]
+visible = false
 modulate = Color(100, 100, 100, 0.279)
 position = Vector2(576.5, 325.5)
 scale = Vector2(586.5, 333.5)
@@ -165,6 +126,7 @@ When you finish coding, click export and get your equations into desmos!"
 horizontal_alignment = 1
 
 [node name="export" type="Node2D" parent="."]
+visible = false
 
 [node name="popup" type="Sprite2D" parent="export"]
 position = Vector2(560, 336)
@@ -249,15 +211,7 @@ a
 a"
 virtual_keyboard_enabled = false
 
-[connection signal="pressed" from="Buttons/1" to="." method="_on_inst_pressed" binds= [1]]
-[connection signal="pressed" from="Buttons/2" to="." method="_on_inst_pressed" binds= [2]]
-[connection signal="pressed" from="Buttons/3" to="." method="_on_inst_pressed" binds= [3]]
-[connection signal="pressed" from="Buttons/4" to="." method="_on_inst_pressed" binds= [4]]
 [connection signal="pressed" from="Buttons/5" to="." method="_on_exportpopup_pressed"]
-[connection signal="pressed" from="Buttons/6" to="." method="_on_octave_pressed" binds= [-1]]
-[connection signal="pressed" from="Buttons/7" to="." method="_on_octave_pressed" binds= [1]]
-[connection signal="pressed" from="Buttons/8" to="." method="_on_bar_pressed" binds= [-1]]
-[connection signal="pressed" from="Buttons/9" to="." method="_on_bar_pressed" binds= [1]]
 [connection signal="pressed" from="start/start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="export/export" to="." method="_on_export_pressed"]
 [connection signal="pressed" from="export/done" to="." method="_on_start_pressed"]
