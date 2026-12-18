@@ -2,10 +2,11 @@ extends Node2D
 
 var location:Array
 var screen:bool = false
-var exporthelp = ""
+var exporthelp = ["","","","","","","",""]
+var funchelp = ["f","g","j","k","l","m","p","q"]
 const pitch:Array = [1,1.0595,1.1225,1.1892,1.2599,1.3348,1.4142,1.4983,1.5874,1.6818,1.7818,1.8877,]
 var starthelp
-var monohelp
+var exhelp2
 
 
 func _input(event: InputEvent) -> void:
@@ -20,12 +21,25 @@ func _input(event: InputEvent) -> void:
 			remove([2,G.bar,G.oct,location])
 		elif G.notes.has([3,G.bar,G.oct,location]):
 			remove([3,G.bar,G.oct,location])
+		elif G.notes.has([4,G.bar,G.oct,location]):
+			remove([4,G.bar,G.oct,location])
+		elif G.notes.has([5,G.bar,G.oct,location]):
+			remove([5,G.bar,G.oct,location])
+		elif G.notes.has([6,G.bar,G.oct,location]):
+			remove([6,G.bar,G.oct,location])
+		elif G.notes.has([7,G.bar,G.oct,location]):
+			remove([7,G.bar,G.oct,location])
 		else:
-			monohelp = G.notes.filter(func(items): return items[1] == G.bar and items[3][0] == location[0]).size()
-			if monohelp > 3:
+			if G.notes.filter(func(items): return items[1] == G.bar and items[3][0] == location[0]).size() > 7:
 				limit()
 			else:
-				add([monohelp,G.bar,G.oct,location])
+				add([G.notes.filter(func(items): return items[1] == G.bar and items[3][0] == location[0]).size(),G.bar,G.oct,location])
+	if G.notes.map(func(items): return items[1]).size() > 0:
+		$Buttons/length.text = "Length: "+str(G.notes.map(func(items): return items[1]).max())
+		$export/length.text = "Set the b variable to 0 to "+str(G.notes.map(func(items): return items[1]).max())
+	else:
+		$Buttons/length.text = "Length: 0"
+		$export/length.text = "There are no notes to export"
 
 
 func limit():
@@ -66,23 +80,32 @@ func _on_start_pressed() -> void:
 	$fadebg.visible = false
 
 
-func _on_export_pressed() -> void:
-	exporthelp = ""
-	for i in G.notes.size():
-		if G.notes[i][0] == 1:
-			if i == 0:
-				starthelp = ""
-			else:
-				starthelp = ","
-			exporthelp += starthelp+str((G.notes[i][1] - 1) * 16 + G.notes[i][3][0])+"\\le x<" \
-			+str((G.notes[i][1] - 1) * 16 + G.notes[i][3][0]+1)+":" \
-			+str(2 ** (G.notes[i][2] - 4)*pitch[-1 * G.notes[i][3][1] + 11])
-	$export/exportedtext.text = "f\\left(x\\right)=\\left\\{"+exporthelp+"\\right\\}
-	\\operatorname{tone}(f\\left(b\\right)*261.63)
-	b = 0
-	x = b"
+func export() -> void:
+	exporthelp = ["","","","","","","",""]
+	for r in 8:
+		exhelp2 = G.notes.filter(func(items): return items[0] == r)
+		for i in exhelp2.size():
+			if exhelp2[i][0] == r:
+				if i == 0:
+					starthelp = ""
+				else:
+					starthelp = ","
+				exporthelp[r] += starthelp+str((exhelp2[i][1] - 1) * 16 + exhelp2[i][3][0])+"\\le x<" \
+				+str((exhelp2[i][1] - 1) * 16 + exhelp2[i][3][0]+1)+":" \
+				+str(2 ** (exhelp2[i][2] - 4)*pitch[-1 * exhelp2[i][3][1] + 11])
+	$export/exportedtext.text = "b = 0"
+	for i in 8:
+		if exporthelp[i] !="":
+			$export/exportedtext.text += "
+"+funchelp[i]+"\\left(x\\right)=\\left\\{"+exporthelp[i]+"\\right\\}
+\\operatorname{tone}("+funchelp[i]+"\\left(b\\right)*261.63)"
+	$export/exportedtext.text += "
+x = b"
+	print(G.notes)
+
 
 func _on_exportpopup_pressed() -> void:
+	export()
 	$export.move_to_front()
 	screen = false
 	$export.visible = true
