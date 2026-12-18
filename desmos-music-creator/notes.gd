@@ -15,6 +15,8 @@ func delete(note):
 
 func _process(_delta: float) -> void:
 	for i in G.notes.size():
+		for notes in get_tree().get_nodes_in_group(str(G.notes[i])):
+			notes.self_modulate.h = $"..".h
 		if G.notes[i][1] == G.bar and G.notes[i][2] == G.oct:
 			get_tree().set_group(str(G.notes[i]),"visible",true)
 		else:

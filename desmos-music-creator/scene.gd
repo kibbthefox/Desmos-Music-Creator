@@ -10,6 +10,7 @@ var exhelp2
 var voicehelp = 0
 var vhelp2 = 0
 var ud
+var h = 0.5
 
 
 func _input(event: InputEvent) -> void:
@@ -116,3 +117,8 @@ func _on_exportpopup_pressed() -> void:
 	screen = false
 	$export.visible = true
 	$fadebg.visible = true
+
+
+func _on_color_changed(value:float) -> void:
+	h = value
+	print(h)
