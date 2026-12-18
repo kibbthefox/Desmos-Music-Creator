@@ -7,39 +7,45 @@ var funchelp = ["f","g","j","k","l","m","p","q"]
 const pitch:Array = [1,1.0595,1.1225,1.1892,1.2599,1.3348,1.4142,1.4983,1.5874,1.6818,1.7818,1.8877,]
 var starthelp
 var exhelp2
+var voicehelp = 0
+var vhelp2 = 0
+var ud
 
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("lc") and get_global_mouse_position().x >= 64 \
 	and get_global_mouse_position().y >= 60 and screen == true:
 		location = [int(floor((get_global_mouse_position().x - 64)/68)),int(floor((get_global_mouse_position().y- 60)/49))]
-		if G.notes.has([0,G.bar,G.oct,location]):
-			remove([0,G.bar,G.oct,location])
-		elif G.notes.has([1,G.bar,G.oct,location]):
-			remove([1,G.bar,G.oct,location])
-		elif G.notes.has([2,G.bar,G.oct,location]):
-			remove([2,G.bar,G.oct,location])
-		elif G.notes.has([3,G.bar,G.oct,location]):
-			remove([3,G.bar,G.oct,location])
-		elif G.notes.has([4,G.bar,G.oct,location]):
-			remove([4,G.bar,G.oct,location])
-		elif G.notes.has([5,G.bar,G.oct,location]):
-			remove([5,G.bar,G.oct,location])
-		elif G.notes.has([6,G.bar,G.oct,location]):
-			remove([6,G.bar,G.oct,location])
-		elif G.notes.has([7,G.bar,G.oct,location]):
-			remove([7,G.bar,G.oct,location])
-		else:
-			if G.notes.filter(func(items): return items[1] == G.bar and items[3][0] == location[0]).size() > 7:
+		voicehelp = 0
+		for i in 8:
+			if G.notes.has([i,G.bar,G.oct,location]):
+				remove([i,G.bar,G.oct,location])
+				voicehelp = -1
+			else:
+				voicehelp += 1
+		if voicehelp == 8:
+			ud = G.notes.filter(func(items): return items[1] == G.bar and items[3][0] == location[0])
+			ud.sort_custom(func(a, b): return a[0] < b[0])
+			print(ud)
+			if ud.size() > 7:
 				limit()
 			else:
-				add([G.notes.filter(func(items): return items[1] == G.bar and items[3][0] == location[0]).size(),G.bar,G.oct,location])
+				vhelp2 = 0
+				if ud.size() > 0:
+					for i in 8:
+						if vhelp2 == 0:
+							if i < ud.size():
+								if ud[i][0] != i:
+									vhelp2 = i
+							else:
+								vhelp2 = i
+				add([vhelp2,G.bar,G.oct,location])
 	if G.notes.map(func(items): return items[1]).size() > 0:
 		$Buttons/length.text = "Length: "+str(G.notes.map(func(items): return items[1]).max())
-		$export/length.text = "Set the b variable to 0 to "+str(G.notes.map(func(items): return items[1]).max())
+		$export/length.text = "Length: "+str(G.notes.map(func(items): return items[1]).max())
 	else:
 		$Buttons/length.text = "Length: 0"
-		$export/length.text = "There are no notes to export"
+		$export/length.text = "Length: No notes"
 
 
 func limit():
