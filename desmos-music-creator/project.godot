@@ -13,6 +13,7 @@ config_version=5
 config/name="Desmos Music Creator"
 run/main_scene="uid://c0g61c6fdaent"
 config/features=PackedStringArray("4.4", "GL Compatibility")
+config/icon="uid://dkf5rnrgsunod"
 
 [autoload]
 

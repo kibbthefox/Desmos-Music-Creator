@@ -78,6 +78,7 @@ offset_bottom = 55.0
 theme_override_fonts/normal_font = ExtResource("3_m7jmp")
 theme_override_font_sizes/normal_font_size = 32
 text = "Oct: 4"
+scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -113,6 +114,7 @@ offset_bottom = 55.0
 theme_override_fonts/normal_font = ExtResource("3_m7jmp")
 theme_override_font_sizes/normal_font_size = 32
 text = "Bar: 1"
+scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -141,9 +143,9 @@ text = "+"
 flat = true
 
 [node name="color" type="HSlider" parent="Buttons"]
-offset_left = 142.0
+offset_left = 143.0
 offset_top = 4.0
-offset_right = 283.0
+offset_right = 282.0
 offset_bottom = 58.0
 theme_override_icons/grabber = ExtResource("7_73fnb")
 theme_override_icons/grabber_highlight = ExtResource("7_73fnb")
@@ -179,6 +181,7 @@ This is a note editor that turns note information into desmos equations of music
 
 There is four total voices and a nine octave range.
 When you finish coding, click export and get your equations into desmos!"
+scroll_active = false
 horizontal_alignment = 1
 
 [node name="start" type="Button" parent="start"]
@@ -218,7 +221,7 @@ offset_right = 910.0
 offset_bottom = 270.0
 theme_override_fonts/normal_font = ExtResource("3_m7jmp")
 theme_override_font_sizes/normal_font_size = 48
-text = "Length: 999"
+text = "Length: 0"
 
 [node name="instruct" type="RichTextLabel" parent="export"]
 offset_left = 656.0
@@ -270,4 +273,4 @@ virtual_keyboard_enabled = false
 [connection signal="value_changed" from="Buttons/color" to="." method="_on_color_changed"]
 [connection signal="pressed" from="start/start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="export/done" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="export/copy" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="export/copy" to="." method="copy"]

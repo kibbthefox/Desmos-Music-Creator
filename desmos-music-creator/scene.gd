@@ -43,7 +43,7 @@ func _input(event: InputEvent) -> void:
 				add([vhelp2,G.bar,G.oct,location])
 	if G.notes.map(func(items): return items[1]).size() > 0:
 		$Buttons/length.text = "Length: "+str(G.notes.map(func(items): return items[1]).max())
-		$export/length.text = "Length: "+str(G.notes.map(func(items): return items[1]).max())
+		$export/length.text = "Length: "+str(16*G.notes.map(func(items): return items[1]).max())
 	else:
 		$Buttons/length.text = "Length: 0"
 		$export/length.text = "Length: No notes"
@@ -52,10 +52,12 @@ func _input(event: InputEvent) -> void:
 func limit():
 	pass
 
+
 func add(note):
 	G.notes.append(note)
 	$Note.create(note)
-	
+
+
 func remove(note):
 	G.notes.erase(note)
 	$Note.delete(note)
@@ -122,3 +124,7 @@ func _on_exportpopup_pressed() -> void:
 func _on_color_changed(value:float) -> void:
 	h = value
 	print(h)
+
+
+func copy() -> void:
+	DisplayServer.clipboard_set($export/exportedtext.text)
