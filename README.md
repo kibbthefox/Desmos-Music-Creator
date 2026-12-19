@@ -6,10 +6,6 @@ I used Godot (GDScript) for scripting and Piskel (Pixel art website) for making 
 
 Ever since I found out you can play notes in desmos, I wanted to create something like this :D
 
-## Links
-
-[Itch.io](https://corgtheporg.itch.io/desmos-music-creator)
-
 ## Usage
 Place notes anywhere! Up to 8 notes can play at once. You can use the upper bar to change octave and bar you are viewing. Once you are done, click export, copy the link, go to desmos, and paste it. Unmute in the top left corner and set the length of the top equation's range to be 0 to the length the program gives you. For more specification, look at the tutorial at the bottom of this README!
 
@@ -32,9 +28,6 @@ Uncompress the .zip and open the file. If a windows security window shows up, cl
 
 ### Linux
 I have no clue :)
-
-### Web
-Go to the Itch link above! You may have to select the textbox yourself to copy the text!
 
 ## AI Disclosure
 AI was used to teach me how you can filter arrays.

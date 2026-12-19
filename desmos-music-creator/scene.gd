@@ -101,7 +101,7 @@ func export() -> void:
 					starthelp = ","
 				exporthelp[r] += starthelp+str((exhelp2[i][1] - 1) * 16 + exhelp2[i][3][0])+"\\le x<" \
 				+str((exhelp2[i][1] - 1) * 16 + exhelp2[i][3][0]+1)+":" \
-				+str(2 ** (exhelp2[i][2] - 4)*pitch[-1 * exhelp2[i][3][1] + 11])
+				+str(2.0 ** (exhelp2[i][2] - 4.0)*pitch[-1 * exhelp2[i][3][1] + 11])
 	$export/exportedtext.text = "b = 0"
 	for i in 8:
 		if exporthelp[i] !="":
