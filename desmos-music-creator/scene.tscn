@@ -19,8 +19,8 @@ position = Vector2(576, 354)
 texture = ExtResource("1_ulcgi")
 
 [node name="Rgb" type="Sprite2D" parent="."]
-position = Vector2(212.5, 31)
-scale = Vector2(0.322, 38)
+position = Vector2(192.037, 31)
+scale = Vector2(0.225706, 38)
 texture = ExtResource("3_xlvrw")
 region_enabled = true
 region_rect = Rect2(0, 0, 425, 1)
@@ -57,18 +57,16 @@ text = "Length: 100"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="5" type="Button" parent="Buttons"]
-offset_left = 1044.0
+[node name="Voice" type="RichTextLabel" parent="Buttons"]
+offset_left = 242.0
 offset_top = 5.0
-offset_right = 1144.0
+offset_right = 349.0
 offset_bottom = 55.0
-focus_mode = 0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("3_m7jmp")
-theme_override_font_sizes/font_size = 32
-text = "Export"
-flat = true
-metadata/_edit_use_anchors_ = true
+theme_override_fonts/normal_font = ExtResource("3_m7jmp")
+theme_override_font_sizes/normal_font_size = 32
+text = "Voice: 1"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Oct" type="RichTextLabel" parent="Buttons"]
 offset_left = 686.0
@@ -81,6 +79,31 @@ text = "Oct: 4"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Bar" type="RichTextLabel" parent="Buttons"]
+offset_left = 858.0
+offset_top = 5.0
+offset_right = 949.0
+offset_bottom = 55.0
+theme_override_fonts/normal_font = ExtResource("3_m7jmp")
+theme_override_font_sizes/normal_font_size = 32
+text = "Bar: 1"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="5" type="Button" parent="Buttons"]
+offset_left = 1044.0
+offset_top = 5.0
+offset_right = 1144.0
+offset_bottom = 55.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_m7jmp")
+theme_override_font_sizes/font_size = 32
+text = "Export"
+flat = true
+metadata/_edit_use_anchors_ = true
 
 [node name="6" type="Button" parent="Buttons"]
 offset_left = 763.0
@@ -105,18 +128,6 @@ theme_override_fonts/font = ExtResource("3_m7jmp")
 theme_override_font_sizes/font_size = 32
 text = "+"
 flat = true
-
-[node name="Bar" type="RichTextLabel" parent="Buttons"]
-offset_left = 858.0
-offset_top = 5.0
-offset_right = 949.0
-offset_bottom = 55.0
-theme_override_fonts/normal_font = ExtResource("3_m7jmp")
-theme_override_font_sizes/normal_font_size = 32
-text = "Bar: 1"
-scroll_active = false
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="8" type="Button" parent="Buttons"]
 offset_left = 949.0
@@ -143,9 +154,9 @@ text = "+"
 flat = true
 
 [node name="color" type="HSlider" parent="Buttons"]
-offset_left = 143.0
+offset_left = 144.0
 offset_top = 4.0
-offset_right = 282.0
+offset_right = 240.0
 offset_bottom = 58.0
 theme_override_icons/grabber = ExtResource("7_73fnb")
 theme_override_icons/grabber_highlight = ExtResource("7_73fnb")
@@ -154,6 +165,102 @@ theme_override_styles/slider = SubResource("StyleBoxEmpty_5juve")
 max_value = 1.0
 step = 0.01
 value = 0.5
+
+[node name="1v" type="Button" parent="Buttons"]
+offset_left = 349.0
+offset_top = 5.0
+offset_right = 391.0
+offset_bottom = 55.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_m7jmp")
+theme_override_font_sizes/font_size = 32
+text = "1"
+flat = true
+
+[node name="2v" type="Button" parent="Buttons"]
+offset_left = 391.0
+offset_top = 5.0
+offset_right = 433.0
+offset_bottom = 55.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_m7jmp")
+theme_override_font_sizes/font_size = 32
+text = "2"
+flat = true
+
+[node name="3v" type="Button" parent="Buttons"]
+offset_left = 433.0
+offset_top = 5.0
+offset_right = 475.0
+offset_bottom = 55.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_m7jmp")
+theme_override_font_sizes/font_size = 32
+text = "3"
+flat = true
+
+[node name="4v" type="Button" parent="Buttons"]
+offset_left = 475.0
+offset_top = 5.0
+offset_right = 517.0
+offset_bottom = 55.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_m7jmp")
+theme_override_font_sizes/font_size = 32
+text = "4"
+flat = true
+
+[node name="5v" type="Button" parent="Buttons"]
+offset_left = 517.0
+offset_top = 5.0
+offset_right = 559.0
+offset_bottom = 55.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_m7jmp")
+theme_override_font_sizes/font_size = 32
+text = "5"
+flat = true
+
+[node name="6v" type="Button" parent="Buttons"]
+offset_left = 559.0
+offset_top = 5.0
+offset_right = 601.0
+offset_bottom = 55.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_m7jmp")
+theme_override_font_sizes/font_size = 32
+text = "6"
+flat = true
+
+[node name="7v" type="Button" parent="Buttons"]
+offset_left = 601.0
+offset_top = 5.0
+offset_right = 643.0
+offset_bottom = 55.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_m7jmp")
+theme_override_font_sizes/font_size = 32
+text = "7"
+flat = true
+
+[node name="8v" type="Button" parent="Buttons"]
+offset_left = 643.0
+offset_top = 5.0
+offset_right = 685.0
+offset_bottom = 55.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_m7jmp")
+theme_override_font_sizes/font_size = 32
+text = "8"
+flat = true
 
 [node name="fadebg" type="Sprite2D" parent="."]
 modulate = Color(100, 100, 100, 0.279)
@@ -271,6 +378,14 @@ virtual_keyboard_enabled = false
 [connection signal="pressed" from="Buttons/8" to="." method="_on_bar_pressed" binds= [-1]]
 [connection signal="pressed" from="Buttons/9" to="." method="_on_bar_pressed" binds= [1]]
 [connection signal="value_changed" from="Buttons/color" to="." method="_on_color_changed"]
+[connection signal="pressed" from="Buttons/1v" to="." method="_on_octave_pressed" binds= [-1]]
+[connection signal="pressed" from="Buttons/2v" to="." method="_on_octave_pressed" binds= [-1]]
+[connection signal="pressed" from="Buttons/3v" to="." method="_on_octave_pressed" binds= [-1]]
+[connection signal="pressed" from="Buttons/4v" to="." method="_on_octave_pressed" binds= [-1]]
+[connection signal="pressed" from="Buttons/5v" to="." method="_on_octave_pressed" binds= [-1]]
+[connection signal="pressed" from="Buttons/6v" to="." method="_on_octave_pressed" binds= [-1]]
+[connection signal="pressed" from="Buttons/7v" to="." method="_on_octave_pressed" binds= [-1]]
+[connection signal="pressed" from="Buttons/8v" to="." method="_on_octave_pressed" binds= [-1]]
 [connection signal="pressed" from="start/start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="export/done" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="export/copy" to="." method="copy"]
