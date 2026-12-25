@@ -4,7 +4,7 @@ var location:Array
 var screen:bool = false
 var exporthelp = ["","","","","","","",""]
 var funchelp = ["f","g","j","k","l","m","p","q"]
-const pitch:Array = [1,1.0595,1.1225,1.1892,1.2599,1.3348,1.4142,1.4983,1.5874,1.6818,1.7818,1.8877,]
+const pitch = [1,1.0595,1.1225,1.1892,1.2599,1.3348,1.4142,1.4983,1.5874,1.6818,1.7818,1.8877,]
 var starthelp
 var exhelp2
 var voicehelp = 0
@@ -71,17 +71,17 @@ func _on_start_pressed() -> void:
 
 func export() -> void:
 	exporthelp = ["","","","","","","",""]
-#	for r in 8:
-#		exhelp2 = G.notes.filter(func(items): return items[0] == r)
-	for i in exhelp2.size():
-#		if exhelp2[i][0] == r:
-			if i == 0:
-				starthelp = ""
-			else:
-				starthelp = ","
-			exporthelp[r] += starthelp+str((exhelp2[i][1] - 1) * 16 + exhelp2[i][3][0])+"\\le x<" \
-			+str((exhelp2[i][1] - 1) * 16 + exhelp2[i][3][0]+1)+":" \
-			+str(2.0 ** (exhelp2[i][2] - 4.0)*pitch[-1 * exhelp2[i][3][1] + 11])
+	for r in 8:
+		exhelp2 = G.notes.filter(func(items): return items[0] == r)
+		for i in exhelp2.size():
+			if exhelp2[i][0] == r:
+				if i == 0:
+					starthelp = ""
+				else:
+					starthelp = ","
+				exporthelp[r] += starthelp+str((exhelp2[i][1] - 1) * 16 + exhelp2[i][3][0])+"\\le x<" \
+				+str((exhelp2[i][1] - 1) * 16 + exhelp2[i][3][0]+1)+":" \
+				+str(2.0 ** (exhelp2[i][2] - 4.0)*pitch[-1 * exhelp2[i][3][1] + 11])
 	$export/exportedtext.text = "b = 0"
 	for i in 8:
 		if exporthelp[i] !="":
@@ -108,3 +108,8 @@ func _on_color_changed(value:float) -> void:
 
 func copy() -> void:
 	DisplayServer.clipboard_set($export/exportedtext.text)
+
+
+func _on_v_pressed(voice: int) -> void:
+	G.voice = voice
+	$Buttons/Voice.text = "Voice: "+str(G.voice)

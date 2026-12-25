@@ -37,7 +37,7 @@ text = "C4"
 vertical_alignment = 1
 
 [node name="Note" type="Sprite2D" parent="."]
-self_modulate = Color(0, 1, 0.983333, 1)
+modulate = Color(1, 0, 0.0166664, 1)
 position = Vector2(-40, 28)
 texture = ExtResource("4_y2354")
 region_enabled = true
@@ -378,14 +378,14 @@ virtual_keyboard_enabled = false
 [connection signal="pressed" from="Buttons/8" to="." method="_on_bar_pressed" binds= [-1]]
 [connection signal="pressed" from="Buttons/9" to="." method="_on_bar_pressed" binds= [1]]
 [connection signal="value_changed" from="Buttons/color" to="." method="_on_color_changed"]
-[connection signal="pressed" from="Buttons/1v" to="." method="_on_octave_pressed" binds= [-1]]
-[connection signal="pressed" from="Buttons/2v" to="." method="_on_octave_pressed" binds= [-1]]
-[connection signal="pressed" from="Buttons/3v" to="." method="_on_octave_pressed" binds= [-1]]
-[connection signal="pressed" from="Buttons/4v" to="." method="_on_octave_pressed" binds= [-1]]
-[connection signal="pressed" from="Buttons/5v" to="." method="_on_octave_pressed" binds= [-1]]
-[connection signal="pressed" from="Buttons/6v" to="." method="_on_octave_pressed" binds= [-1]]
-[connection signal="pressed" from="Buttons/7v" to="." method="_on_octave_pressed" binds= [-1]]
-[connection signal="pressed" from="Buttons/8v" to="." method="_on_octave_pressed" binds= [-1]]
+[connection signal="pressed" from="Buttons/1v" to="." method="_on_v_pressed" binds= [1]]
+[connection signal="pressed" from="Buttons/2v" to="." method="_on_v_pressed" binds= [2]]
+[connection signal="pressed" from="Buttons/3v" to="." method="_on_v_pressed" binds= [3]]
+[connection signal="pressed" from="Buttons/4v" to="." method="_on_v_pressed" binds= [4]]
+[connection signal="pressed" from="Buttons/5v" to="." method="_on_v_pressed" binds= [5]]
+[connection signal="pressed" from="Buttons/6v" to="." method="_on_v_pressed" binds= [6]]
+[connection signal="pressed" from="Buttons/7v" to="." method="_on_v_pressed" binds= [7]]
+[connection signal="pressed" from="Buttons/8v" to="." method="_on_v_pressed" binds= [8]]
 [connection signal="pressed" from="start/start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="export/done" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="export/copy" to="." method="copy"]
