@@ -9,11 +9,22 @@ var starthelp
 var exhelp2
 var voicehelp = 0
 var h = 0.5
+var wave = [0,0,0,0,0,0,0,0]
+var waveselecthelp = [Vector2(638,84), Vector2(682,84), Vector2(728,84), Vector2(772,84)]
+
+
+func _process(_delta: float) -> void:
+	$start/popup.modulate.h = h
+	$export/popup.modulate.h = h
+	$bg.modulate.h = h
+	$Buttons/WaveChoose/wavebg.modulate.h = h
+	$export/exportedtext.modulate.h = h
+	$Buttons/Wave.icon = load("res://Assets/waves/"+str(wave[G.voice])+".png")
 
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("lc") and get_global_mouse_position().x >= 64 \
-	and get_global_mouse_position().y >= 60 and screen == true:
+	and get_global_mouse_position().y >= 60 and screen == true and $Buttons/WaveChoose.visible == false:
 		location = [int(floor((get_global_mouse_position().x - 64)/68)),int(floor((get_global_mouse_position().y- 60)/49))]
 		voicehelp = 0
 		for i in 8:
@@ -103,7 +114,6 @@ func _on_exportpopup_pressed() -> void:
 
 func _on_color_changed(value:float) -> void:
 	h = value
-	print(h)
 
 
 func copy() -> void:
@@ -113,3 +123,17 @@ func copy() -> void:
 func _on_v_pressed(voice: int) -> void:
 	G.voice = voice
 	$Buttons/Voice.text = "Voice: "+str(G.voice)
+
+
+func _on_wave_pressed() -> void:
+	$Buttons/WaveChoose.visible = true
+	$Buttons/WaveChoose/select.position = waveselecthelp[wave[G.voice]]
+
+
+func _on_waveselect_pressed(wavechosen: int) -> void:
+	wave[G.voice] = wavechosen
+	$Buttons/WaveChoose.visible = false
+
+
+func _on_wavecancel_pressed() -> void:
+	$Buttons/WaveChoose.visible = false
