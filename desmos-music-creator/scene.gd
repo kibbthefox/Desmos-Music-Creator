@@ -10,13 +10,14 @@ var exhelp2
 var voicehelp = 0
 var h = 0.5
 var wave = [0,0,0,0,0,0,0,0]
-var waveselecthelp = [Vector2(638,84), Vector2(682,84), Vector2(728,84), Vector2(772,84)]
+var waveselecthelp = [Vector2(670,84), Vector2(714,84), Vector2(758,84), Vector2(802,84)]
 var waveequationhelp = ["1,0.8","s,\\frac{0.8}{s^{2}}","s,\\frac{0.55}{s}","t,\\frac{0.45}{t}"]
 var changed:Array = []
 #song playing 
 var bar = 1
 var step = 0
 var play = false
+var time = 0
 
 
 func _process(_delta: float) -> void:
@@ -159,9 +160,32 @@ func _on_play_pressed() -> void:
 		$Buttons/play.icon = load("res://Assets/pause.png")
 	else:
 		play = false
+		time = 0
 		$Buttons/play.icon = load("res://Assets/play.png")
 
 
 func _on_go_to_start_pressed() -> void:
-	bar = 1
+	if bar != 1:
+		bar -= 1
 	step = 0
+	time = 0
+	$Buttons/Pos.text = str(bar)+":"+str(step + 1)
+
+
+func _physics_process(_delta: float) -> void:
+	if play == true:
+		if time == 0:
+			print(step)
+			playnote()
+			$Buttons/Pos.text = str(bar)+":"+str(step + 1)
+		time += 1
+		if time > 15:
+			time = 0
+			step += 1
+			if step == 16:
+				step = 0
+				bar += 1
+
+
+func playnote():
+	pass
