@@ -11,7 +11,8 @@ var voicehelp = 0
 var h = 0.5
 var wave = [0,0,0,0,0,0,0,0]
 var waveselecthelp = [Vector2(638,84), Vector2(682,84), Vector2(728,84), Vector2(772,84)]
-var waveequationhelp = ["1","s,\\frac{0.8}{s^{2}}","s,\\frac{0.8}{s}","t,\\frac{0.8}{t}"]
+var waveequationhelp = ["1,0.8","s,\\frac{0.8}{s^{2}}","s,\\frac{0.55}{s}","t,\\frac{0.45}{t}"]
+var changed:Array = []
 
 
 func _process(_delta: float) -> void:
@@ -24,19 +25,28 @@ func _process(_delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("lc") and get_global_mouse_position().x >= 64 \
+	if event.is_action_pressed("lc"):
+		changed.clear()
+	if Input.is_action_pressed("lc") and get_global_mouse_position().x >= 64 \
 	and get_global_mouse_position().y >= 60 and screen == true and $Buttons/WaveChoose.visible == false:
 		location = [int(floor((get_global_mouse_position().x - 64)/68)),int(floor((get_global_mouse_position().y- 60)/49))]
 		voicehelp = 0
 		for i in 8:
 			if i == G.voice:
-				if G.notes.has([G.voice,G.bar,G.oct,location]):
+				if G.notes.has([G.voice,G.bar,G.oct,location]) and not changed.has(location):
 					remove([i,G.bar,G.oct,location])
+					changed.append(location)
 					voicehelp = 1
 				else:
 					voicehelp = 0
-		if voicehelp == 0:
-				add([G.voice,G.bar,G.oct,location])
+		for i in 12:
+			for r in 10:
+				if G.notes.has([G.voice,G.bar,r,[location[0],i]]):
+					remove([G.voice,G.bar,r,[location[0],i]])
+					changed.erase(location)
+		if voicehelp == 0 and not changed.has(location):
+			add([G.voice,G.bar,G.oct,location])
+			changed.append(location)
 	if G.notes.map(func(items): return items[1]).size() > 0:
 		$Buttons/length.text = "Length: "+str(G.notes.map(func(items): return items[1]).max())
 		$export/length.text = "Length: "+str(16*G.notes.map(func(items): return items[1]).max())
@@ -102,9 +112,8 @@ func export() -> void:
 \\operatorname{tone}("+funchelp[i]+"\\left(b\\right)\\cdot261.63\\cdot "+waveequationhelp[wave[i]]+")"
 	$export/exportedtext.text += "
 x = b
-s=\\left[1,3,5,7,9,11,13,15,17,19,21,23,25\\right]
-t=\\left[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25\\right]"
-	print(G.notes)
+s=\\left[1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33\\right]
+t=\\left[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33\\right]"
 
 
 func _on_exportpopup_pressed() -> void:
@@ -124,7 +133,7 @@ func copy() -> void:
 
 
 func _on_v_pressed(voice: int) -> void:
-	G.voice = voice
+	G.voice = voice - 1
 	$Buttons/Voice.text = "Voice: "+str(G.voice)
 
 
