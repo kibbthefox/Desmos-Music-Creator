@@ -13,6 +13,10 @@ var wave = [0,0,0,0,0,0,0,0]
 var waveselecthelp = [Vector2(638,84), Vector2(682,84), Vector2(728,84), Vector2(772,84)]
 var waveequationhelp = ["1,0.8","s,\\frac{0.8}{s^{2}}","s,\\frac{0.55}{s}","t,\\frac{0.45}{t}"]
 var changed:Array = []
+#song playing 
+var bar = 1
+var step = 0
+var play = false
 
 
 func _process(_delta: float) -> void:
@@ -48,10 +52,8 @@ func _input(event: InputEvent) -> void:
 			add([G.voice,G.bar,G.oct,location])
 			changed.append(location)
 	if G.notes.map(func(items): return items[1]).size() > 0:
-		$Buttons/length.text = "Length: "+str(G.notes.map(func(items): return items[1]).max())
 		$export/length.text = "Length: "+str(16*G.notes.map(func(items): return items[1]).max())
 	else:
-		$Buttons/length.text = "Length: 0"
 		$export/length.text = "Length: No notes"
 
 
@@ -149,3 +151,17 @@ func _on_waveselect_pressed(wavechosen: int) -> void:
 
 func _on_wavecancel_pressed() -> void:
 	$Buttons/WaveChoose.visible = false
+
+
+func _on_play_pressed() -> void:
+	if $Buttons/play.icon == load("res://Assets/play.png"):
+		play = true
+		$Buttons/play.icon = load("res://Assets/pause.png")
+	else:
+		play = false
+		$Buttons/play.icon = load("res://Assets/play.png")
+
+
+func _on_go_to_start_pressed() -> void:
+	bar = 1
+	step = 0

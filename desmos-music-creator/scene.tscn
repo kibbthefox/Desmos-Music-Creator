@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://c0g61c6fdaent"]
+[gd_scene load_steps=17 format=3 uid="uid://c0g61c6fdaent"]
 
 [ext_resource type="Script" uid="uid://bbsjnkqhhmt8p" path="res://scene.gd" id="1_nxogm"]
 [ext_resource type="Texture2D" uid="uid://cqg1qu7aaop0q" path="res://Assets/grid.png" id="1_ulcgi"]
@@ -8,7 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://cyifwunm16mfc" path="res://Assets/blank.png" id="4_u3cyc"]
 [ext_resource type="Texture2D" uid="uid://433y5kcqst3o" path="res://Assets/blankw.png" id="4_y2354"]
 [ext_resource type="Texture2D" uid="uid://dggp8mrh0qkf0" path="res://Assets/bar.png" id="7_73fnb"]
+[ext_resource type="Texture2D" uid="uid://qnbs07ehfpe3" path="res://Assets/play.png" id="8_8hm71"]
 [ext_resource type="Texture2D" uid="uid://0igrg2bcyuex" path="res://Assets/waves/0.png" id="9_73fnb"]
+[ext_resource type="Texture2D" uid="uid://be0r0kc0fo76x" path="res://Assets/start.png" id="9_223my"]
 [ext_resource type="Texture2D" uid="uid://b7s5ecjjuhip6" path="res://Assets/waves/1.png" id="10_5c1cw"]
 [ext_resource type="Texture2D" uid="uid://c1yyybxlcysae" path="res://Assets/waves/2.png" id="11_akxrc"]
 [ext_resource type="Texture2D" uid="uid://dd17l1svs8h12" path="res://Assets/waves/3.png" id="12_gu47o"]
@@ -30,7 +32,7 @@ position = Vector2(576, 354)
 texture = ExtResource("1_ulcgi")
 
 [node name="Rgb" type="Sprite2D" parent="."]
-position = Vector2(192.037, 31)
+position = Vector2(208.037, 31)
 scale = Vector2(0.225706, 38)
 texture = ExtResource("3_xlvrw")
 region_enabled = true
@@ -55,23 +57,18 @@ region_enabled = true
 region_rect = Rect2(64, 0, 68, 49)
 script = ExtResource("3_3253y")
 
+[node name="fadebg2" type="Sprite2D" parent="."]
+modulate = Color(100, 100, 100, 0.279)
+position = Vector2(98, 354)
+scale = Vector2(34, 294)
+texture = ExtResource("4_u3cyc")
+
 [node name="Buttons" type="Node2D" parent="."]
 
-[node name="length" type="RichTextLabel" parent="Buttons"]
-offset_left = 2.0
-offset_top = 5.0
-offset_right = 144.0
-offset_bottom = 55.0
-theme_override_fonts/normal_font = ExtResource("3_m7jmp")
-theme_override_font_sizes/normal_font_size = 32
-text = "Length: 100"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Voice" type="RichTextLabel" parent="Buttons"]
-offset_left = 242.0
+offset_left = 258.0
 offset_top = 5.0
-offset_right = 338.0
+offset_right = 354.0
 offset_bottom = 55.0
 theme_override_fonts/normal_font = ExtResource("3_m7jmp")
 theme_override_font_sizes/normal_font_size = 32
@@ -80,9 +77,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Oct" type="RichTextLabel" parent="Buttons"]
-offset_left = 734.0
+offset_left = 750.0
 offset_top = 5.0
-offset_right = 811.0
+offset_right = 827.0
 offset_bottom = 55.0
 theme_override_fonts/normal_font = ExtResource("3_m7jmp")
 theme_override_font_sizes/normal_font_size = 32
@@ -92,9 +89,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Bar" type="RichTextLabel" parent="Buttons"]
-offset_left = 891.0
+offset_left = 899.0
 offset_top = 5.0
-offset_right = 972.0
+offset_right = 980.0
 offset_bottom = 55.0
 theme_override_fonts/normal_font = ExtResource("3_m7jmp")
 theme_override_font_sizes/normal_font_size = 32
@@ -117,9 +114,9 @@ flat = true
 metadata/_edit_use_anchors_ = true
 
 [node name="6" type="Button" parent="Buttons"]
-offset_left = 811.0
+offset_left = 827.0
 offset_top = 5.0
-offset_right = 851.0
+offset_right = 863.0
 offset_bottom = 55.0
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -129,9 +126,9 @@ text = "-"
 flat = true
 
 [node name="7" type="Button" parent="Buttons"]
-offset_left = 851.0
+offset_left = 863.0
 offset_top = 5.0
-offset_right = 891.0
+offset_right = 899.0
 offset_bottom = 55.0
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -141,9 +138,9 @@ text = "+"
 flat = true
 
 [node name="8" type="Button" parent="Buttons"]
-offset_left = 972.0
+offset_left = 980.0
 offset_top = 5.0
-offset_right = 1012.0
+offset_right = 1016.0
 offset_bottom = 55.0
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -153,7 +150,7 @@ text = "-"
 flat = true
 
 [node name="9" type="Button" parent="Buttons"]
-offset_left = 1012.0
+offset_left = 1016.0
 offset_top = 5.0
 offset_right = 1052.0
 offset_bottom = 55.0
@@ -164,10 +161,27 @@ theme_override_font_sizes/font_size = 32
 text = "+"
 flat = true
 
+[node name="play" type="Button" parent="Buttons"]
+offset_left = 62.0
+offset_right = 102.0
+offset_bottom = 60.0
+focus_mode = 0
+icon = ExtResource("8_8hm71")
+flat = true
+icon_alignment = 1
+
+[node name="start" type="Button" parent="Buttons"]
+offset_right = 62.0
+offset_bottom = 60.0
+focus_mode = 0
+icon = ExtResource("9_223my")
+flat = true
+icon_alignment = 1
+
 [node name="color" type="HSlider" parent="Buttons"]
-offset_left = 144.0
+offset_left = 160.0
 offset_top = 4.0
-offset_right = 240.0
+offset_right = 256.0
 offset_bottom = 58.0
 theme_override_icons/grabber = ExtResource("7_73fnb")
 theme_override_icons/grabber_highlight = ExtResource("7_73fnb")
@@ -178,9 +192,9 @@ step = 0.01
 value = 0.5
 
 [node name="1v" type="Button" parent="Buttons"]
-offset_left = 338.0
+offset_left = 354.0
 offset_top = 5.0
-offset_right = 380.0
+offset_right = 396.0
 offset_bottom = 55.0
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -190,9 +204,9 @@ text = "1"
 flat = true
 
 [node name="2v" type="Button" parent="Buttons"]
-offset_left = 380.0
+offset_left = 396.0
 offset_top = 5.0
-offset_right = 422.0
+offset_right = 438.0
 offset_bottom = 55.0
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -202,9 +216,9 @@ text = "2"
 flat = true
 
 [node name="3v" type="Button" parent="Buttons"]
-offset_left = 422.0
+offset_left = 438.0
 offset_top = 5.0
-offset_right = 464.0
+offset_right = 480.0
 offset_bottom = 55.0
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -214,9 +228,9 @@ text = "3"
 flat = true
 
 [node name="4v" type="Button" parent="Buttons"]
-offset_left = 464.0
+offset_left = 480.0
 offset_top = 5.0
-offset_right = 506.0
+offset_right = 522.0
 offset_bottom = 55.0
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -226,9 +240,9 @@ text = "4"
 flat = true
 
 [node name="5v" type="Button" parent="Buttons"]
-offset_left = 506.0
+offset_left = 522.0
 offset_top = 5.0
-offset_right = 548.0
+offset_right = 564.0
 offset_bottom = 55.0
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -238,9 +252,9 @@ text = "5"
 flat = true
 
 [node name="6v" type="Button" parent="Buttons"]
-offset_left = 548.0
+offset_left = 564.0
 offset_top = 5.0
-offset_right = 590.0
+offset_right = 606.0
 offset_bottom = 55.0
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -250,9 +264,9 @@ text = "6"
 flat = true
 
 [node name="7v" type="Button" parent="Buttons"]
-offset_left = 590.0
+offset_left = 606.0
 offset_top = 5.0
-offset_right = 632.0
+offset_right = 648.0
 offset_bottom = 55.0
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -262,9 +276,9 @@ text = "7"
 flat = true
 
 [node name="8v" type="Button" parent="Buttons"]
-offset_left = 632.0
+offset_left = 648.0
 offset_top = 5.0
-offset_right = 674.0
+offset_right = 690.0
 offset_bottom = 55.0
 focus_mode = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -274,9 +288,9 @@ text = "8"
 flat = true
 
 [node name="Wave" type="Button" parent="Buttons"]
-offset_left = 684.0
+offset_left = 700.0
 offset_top = 10.0
-offset_right = 724.0
+offset_right = 740.0
 offset_bottom = 50.0
 focus_mode = 0
 icon = ExtResource("9_73fnb")
@@ -343,12 +357,14 @@ position = Vector2(638, 84)
 texture = ExtResource("13_akxrc")
 
 [node name="fadebg" type="Sprite2D" parent="."]
+visible = false
 modulate = Color(100, 100, 100, 0.279)
 position = Vector2(576.5, 325.5)
 scale = Vector2(586.5, 333.5)
 texture = ExtResource("4_u3cyc")
 
 [node name="start" type="Node2D" parent="."]
+visible = false
 
 [node name="popup" type="Sprite2D" parent="start"]
 modulate = Color(1, 0.7, 0.7, 1)
@@ -455,11 +471,31 @@ offset_bottom = 503.0
 theme_override_colors/background_color = Color(0.18, 0.18, 0.18, 1)
 virtual_keyboard_enabled = false
 
+[node name="voices" type="Node2D" parent="."]
+
+[node name="0" type="AudioStreamPlayer" parent="voices"]
+
+[node name="1" type="AudioStreamPlayer" parent="voices"]
+
+[node name="2" type="AudioStreamPlayer" parent="voices"]
+
+[node name="3" type="AudioStreamPlayer" parent="voices"]
+
+[node name="4" type="AudioStreamPlayer" parent="voices"]
+
+[node name="5" type="AudioStreamPlayer" parent="voices"]
+
+[node name="6" type="AudioStreamPlayer" parent="voices"]
+
+[node name="7" type="AudioStreamPlayer" parent="voices"]
+
 [connection signal="pressed" from="Buttons/5" to="." method="_on_exportpopup_pressed"]
 [connection signal="pressed" from="Buttons/6" to="." method="_on_octave_pressed" binds= [-1]]
 [connection signal="pressed" from="Buttons/7" to="." method="_on_octave_pressed" binds= [1]]
 [connection signal="pressed" from="Buttons/8" to="." method="_on_bar_pressed" binds= [-1]]
 [connection signal="pressed" from="Buttons/9" to="." method="_on_bar_pressed" binds= [1]]
+[connection signal="pressed" from="Buttons/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Buttons/start" to="." method="_on_go_to_start_pressed"]
 [connection signal="value_changed" from="Buttons/color" to="." method="_on_color_changed"]
 [connection signal="pressed" from="Buttons/1v" to="." method="_on_v_pressed" binds= [1]]
 [connection signal="pressed" from="Buttons/2v" to="." method="_on_v_pressed" binds= [2]]
