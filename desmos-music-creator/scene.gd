@@ -11,6 +11,7 @@ var voicehelp = 0
 var h = 0.5
 var wave = [0,0,0,0,0,0,0,0]
 var waveselecthelp = [Vector2(638,84), Vector2(682,84), Vector2(728,84), Vector2(772,84)]
+var waveequationhelp = ["1","s,\\frac{0.8}{s^{2}}","s,\\frac{0.8}{s}","t,\\frac{0.8}{t}"]
 
 
 func _process(_delta: float) -> void:
@@ -98,9 +99,11 @@ func export() -> void:
 		if exporthelp[i] !="":
 			$export/exportedtext.text += "
 "+funchelp[i]+"\\left(x\\right)=\\left\\{"+exporthelp[i]+"\\right\\}
-\\operatorname{tone}("+funchelp[i]+"\\left(b\\right)*261.63)"
+\\operatorname{tone}("+funchelp[i]+"\\left(b\\right)\\cdot261.63\\cdot "+waveequationhelp[wave[i]]+")"
 	$export/exportedtext.text += "
-x = b"
+x = b
+s=\\left[1,3,5,7,9,11,13,15,17,19,21,23,25\\right]
+t=\\left[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25\\right]"
 	print(G.notes)
 
 
