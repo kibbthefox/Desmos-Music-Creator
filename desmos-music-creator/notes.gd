@@ -8,6 +8,7 @@ func create(note):
 	clone.add_to_group(str(note))
 	get_parent().add_child(clone)
 	clone.position = Vector2(note[3][0] * 68.0 + 98.0,note[3][1] * 49.0 + 84.5)
+	clone.z_index = 1
 
 
 func delete(note):

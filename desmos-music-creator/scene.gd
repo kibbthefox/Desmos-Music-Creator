@@ -18,6 +18,8 @@ var bar = 1
 var step = 0
 var play = false
 var time = 0
+@onready var voicepath = get_tree().root.get_node("scene").get_node("voices")
+var lastpitch
 
 
 func _process(_delta: float) -> void:
@@ -75,14 +77,15 @@ func _on_bar_pressed(change:int) -> void:
 	if G.bar > 1000:
 		G.bar = 1000
 	$Buttons/Bar.text = "Bar: "+str(G.bar)
+	indicatorupdate()
 
 
 func _on_octave_pressed(change: int) -> void:
 	G.oct += change
 	if G.oct < 0:
 		G.oct = 0
-	if G.oct > 9:
-		G.oct = 9
+	if G.oct > 8:
+		G.oct = 8
 	$oct.text = "C"+str(G.oct)
 	$Buttons/Oct.text = "Oct: "+str(G.oct)
 
@@ -137,7 +140,7 @@ func copy() -> void:
 
 func _on_v_pressed(voice: int) -> void:
 	G.voice = voice - 1
-	$Buttons/Voice.text = "Voice: "+str(G.voice)
+	$Buttons/Voice.text = "Voice: "+str(voice)
 
 
 func _on_wave_pressed() -> void:
@@ -147,6 +150,7 @@ func _on_wave_pressed() -> void:
 
 func _on_waveselect_pressed(wavechosen: int) -> void:
 	wave[G.voice] = wavechosen
+	voicepath.get_node(str(G.voice)).stream = load("res://Assets/audio/"+str(wave[G.voice])+".mp3")
 	$Buttons/WaveChoose.visible = false
 
 
@@ -161,6 +165,8 @@ func _on_play_pressed() -> void:
 	else:
 		play = false
 		time = 0
+		for i in 8:
+			voicepath.get_node(str(i)).stop()
 		$Buttons/play.icon = load("res://Assets/play.png")
 
 
@@ -169,23 +175,60 @@ func _on_go_to_start_pressed() -> void:
 		bar -= 1
 	step = 0
 	time = 0
-	$Buttons/Pos.text = str(bar)+":"+str(step + 1)
+	indicatorupdate()
 
 
 func _physics_process(_delta: float) -> void:
 	if play == true:
 		if time == 0:
-			print(step)
 			playnote()
-			$Buttons/Pos.text = str(bar)+":"+str(step + 1)
 		time += 1
 		if time > 15:
 			time = 0
 			step += 1
 			if step == 16:
 				step = 0
-				bar += 1
+				if G.notes.map(func(items): return items[1]).max() != null:
+					if bar > G.notes.map(func(items): return items[1]).max() - 1:
+						bar = 1
+					else:
+						bar += 1
+				else:
+					bar = 1
 
 
 func playnote():
-	pass
+	indicatorupdate()
+	for i in G.notes.filter(func(items): return items[1] == bar and items[3][0] == step).size():
+		if voicepath.get_node(str(G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][0])).is_playing():
+			if pitch[G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][3][1] * -1 + 11] * \
+			(2.0 ** (G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][2] - 4)) != \
+			lastpitch:
+				voicepath.get_node(str(G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][0])).stop()
+				voicepath.get_node(str(G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][0])).play()
+			lastpitch = pitch[G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][3][1] * -1 + 11] * \
+			(2.0 ** (G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][2] - 4))
+			voicepath.get_node(str(G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][0])).pitch_scale = \
+			pitch[G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][3][1] * -1 + 11] * \
+			(2.0 ** (G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][2] - 4))
+		else:
+			voicepath.get_node(str(G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][0])).pitch_scale = \
+			pitch[G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][3][1] * -1 + 11] * \
+			(2.0 ** (G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][2] - 4))
+			lastpitch = pitch[G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][3][1] * -1 + 11] * \
+			(2.0 ** (G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][2] - 4))
+			voicepath.get_node(str(G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][0])).play()
+			print(G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i])
+	for i in 8:
+		if not G.notes.filter(func(items): return items[1] == bar and items[3][0] == step).map(func(items): return items[0]).has(i):
+			voicepath.get_node(str(i)).stop()
+	print(G.notes.filter(func(items): return items[1] == bar and items[3][0] == step).map(func(items): return items[0]))
+
+
+func indicatorupdate():
+	$Buttons/Pos.text = str(bar)+":"+str(step + 1)
+	$indicator.position.x = 98.0 + 68.0*step
+	if bar == G.bar:
+		$indicator.visible = true
+	else:
+		$indicator.visible = false
