@@ -407,7 +407,7 @@ text = "Welcome to Desmos Music Creator!
 
 This is a note editor that turns note information into desmos equations of music.
 
-There is four total voices and a nine octave range.
+There are eight total voices and an eight octave range.
 When you finish coding, click export and get your equations into desmos!"
 scroll_active = false
 horizontal_alignment = 1
