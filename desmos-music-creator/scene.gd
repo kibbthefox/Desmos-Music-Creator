@@ -20,6 +20,7 @@ var play = false
 var time = 0
 @onready var voicepath = get_tree().root.get_node("scene").get_node("voices")
 var lastpitch = [0,0,0,0,0,0,0,0]
+var indicatorstep
 
 
 func _process(_delta: float) -> void:
@@ -49,11 +50,14 @@ func _input(event: InputEvent) -> void:
 		for i in 12:
 			for r in 10:
 				if G.notes.has([G.voice,G.bar,r,[location[0],i]]):
-					remove([G.voice,G.bar,r,[location[0],i]])
-					changed.erase(location)
+					if location[0] <= 15 and location[1] <= 11:
+						remove([G.voice,G.bar,r,[location[0],i]])
+						changed.erase(location)
 		if voicehelp == 0 and not changed.has(location):
-			add([G.voice,G.bar,G.oct,location])
-			changed.append(location)
+			if location[0] <= 15 and location[1] <= 11:
+				add([G.voice,G.bar,G.oct,location])
+				changed.append(location)
+		print(G.notes)
 	if G.notes.map(func(items): return items[1]).size() > 0:
 		$export/length.text = "Length: "+str(16*G.notes.map(func(items): return items[1]).max())
 	else:
@@ -201,7 +205,6 @@ func playnote():
 	indicatorupdate()
 	for i in G.notes.filter(func(items): return items[1] == bar and items[3][0] == step).size():
 		if voicepath.get_node(str(G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][0])).is_playing():
-			print(lastpitch)
 			if pitch[G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][3][1] * -1 + 11] * \
 			(2.0 ** (G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][2] - 4)) != \
 			lastpitch[G.notes.filter(func(items): return items[1] == bar and items[3][0] == step)[i][0]]:
@@ -234,3 +237,4 @@ func indicatorupdate():
 		$indicator.visible = true
 	else:
 		$indicator.visible = false
+	indicatorstep = step

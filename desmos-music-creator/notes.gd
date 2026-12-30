@@ -19,6 +19,10 @@ func _process(_delta: float) -> void:
 	for i in G.notes.size():
 		for notes in get_tree().get_nodes_in_group(str(G.notes[i])):
 			notes.modulate.h = $"..".h
+			if G.notes[i][3][0] == $"..".indicatorstep and $"../indicator".visible == true:
+				notes.modulate.s = 0.3
+			else:
+				notes.modulate.s = 1.0
 		if G.notes[i][1] == G.bar and G.notes[i][2] == G.oct:
 			get_tree().set_group(str(G.notes[i]),"visible",true)
 		else:

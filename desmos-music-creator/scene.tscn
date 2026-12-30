@@ -383,6 +383,13 @@ texture = ExtResource("4_u3cyc")
 
 [node name="start" type="Node2D" parent="."]
 
+[node name="cancel" type="Button" parent="start"]
+offset_left = -68.0
+offset_top = -35.0
+offset_right = 1262.0
+offset_bottom = 714.0
+flat = true
+
 [node name="popup" type="Sprite2D" parent="start"]
 modulate = Color(1, 0.7, 0.7, 1)
 position = Vector2(576, 342)
@@ -421,6 +428,13 @@ flat = true
 visible = false
 z_index = 3
 z_as_relative = false
+
+[node name="cancel" type="Button" parent="export"]
+offset_left = -68.0
+offset_top = -35.0
+offset_right = 1262.0
+offset_bottom = 714.0
+flat = true
 
 [node name="popup" type="Sprite2D" parent="export"]
 modulate = Color(1, 0.7, 0.7, 1)
@@ -538,6 +552,8 @@ stream = ExtResource("16_223my")
 [connection signal="pressed" from="Buttons/WaveChoose/sWave2" to="." method="_on_waveselect_pressed" binds= [1]]
 [connection signal="pressed" from="Buttons/WaveChoose/sWave3" to="." method="_on_waveselect_pressed" binds= [2]]
 [connection signal="pressed" from="Buttons/WaveChoose/sWave4" to="." method="_on_waveselect_pressed" binds= [3]]
+[connection signal="pressed" from="start/cancel" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="start/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="export/cancel" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="export/done" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="export/copy" to="." method="copy"]
